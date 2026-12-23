@@ -1,5 +1,11 @@
 # 云枢运控 · 空地运维实训平台 V3
 
+![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24.12-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+
 你在航司地面运控应用保障岗值班。收到签派报障后，先核实业务影响，再登录主机和数据库找证据。工单只描述业务现象，系统不标出故障节点、报文编号，也不提供排故提示或自动追踪。每项变更和数据恢复都由你手动执行。
 
 ## 开始值班
