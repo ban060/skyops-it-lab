@@ -1,0 +1,7 @@
+node_modules/
+.work/
+# 保留 dist 预构建产物，方便下载后直接启动（如不需要可取消下一行注释）
+# dist/
+*.zip
+*.log
+data/

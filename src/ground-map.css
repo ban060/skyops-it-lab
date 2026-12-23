@@ -1,0 +1,283 @@
+.occ-flight-map {
+  background: #0b2440;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  user-select: none;
+  color: white;
+  height: 100%;
+  box-shadow: 0 1px 3px #102b4d12;
+  min-width: 0;
+}
+.occ-flight-map.occ-expanded {
+  position: fixed;
+  inset: 0;
+  border-radius: 0;
+  z-index: 125;
+}
+body:has(.occ-expanded) {
+  overflow: hidden;
+}
+.occ-geo-board {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  background-repeat: no-repeat;
+  touch-action: none;
+}
+.occ-geo-board:active {
+  cursor: grabbing;
+}
+.occ-geo-board:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 19, 40, 0.42),
+    transparent 22%,
+    transparent 82%,
+    rgba(4, 17, 34, 0.4)
+  );
+  pointer-events: none;
+}
+.occ-geo-routes {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+.occ-airport-label {
+  font-weight: 500;
+  fill: #f3f9ff;
+  font-size: 12px;
+  stroke: #0a2744;
+  stroke-width: 3;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.occ-av-marker {
+  cursor: pointer;
+}
+.occ-geo-plane {
+  stroke: #08294e;
+  stroke-width: 1.2;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.occ-map-header,
+.occ-map-tools,
+.occ-map-key,
+.occ-map-title,
+.occ-map-key span,
+.occ-flight-map button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.occ-map-header,
+.occ-map-zoom,
+.occ-map-key {
+  z-index: 3;
+  position: absolute;
+}
+.occ-map-header {
+  top: 16px;
+  left: 20px;
+  right: 16px;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.occ-map-title {
+  font-size: 17px;
+  font-weight: 650;
+  text-shadow: 0 1px 4px #031c37;
+}
+.occ-map-tools {
+  position: relative;
+  pointer-events: auto;
+}
+.occ-map-tools > button,
+.occ-map-zoom > button,
+.occ-map-zoom > div,
+.occ-map-key,
+.occ-layer-panel,
+.occ-map-empty {
+  border: 1px solid #b1d8ff42;
+  background: #0a213bd9;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 4px #021a351f;
+  border-radius: 7px;
+}
+.occ-flight-map button {
+  height: 32px;
+  min-width: 32px;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+}
+.occ-map-tools > button:first-child {
+  padding: 0 10px;
+  gap: 6px;
+}
+.occ-flight-map button:hover {
+  background: #24466a;
+}
+.occ-flight-map button:disabled {
+  opacity: 0.5;
+}
+.occ-layer-panel {
+  position: absolute;
+  top: 39px;
+  right: 0;
+  width: 148px;
+  padding: 6px;
+  background: #0c233df7;
+}
+.occ-layer-panel button {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0 8px;
+  border-radius: 4px;
+  gap: 10px;
+}
+.occ-layer-panel i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #ffffff84;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+}
+.occ-layer-panel i:has(svg) {
+  background: #1970f6;
+  border-color: #1970f6;
+}
+.occ-map-key {
+  left: 17px;
+  bottom: 16px;
+  padding: 8px 13px;
+  gap: 17px;
+  font-size: 12px;
+  color: #f4f8ff;
+}
+.occ-map-key span {
+  gap: 6px;
+}
+.occ-map-key i {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #b5edff;
+  box-shadow: 0 0 0 3px #47d6ff36;
+  border-radius: 99px;
+  margin: 0 3px;
+}
+.occ-map-zoom {
+  display: grid;
+  gap: 8px;
+  bottom: 16px;
+  right: 16px;
+  width: 34px;
+}
+.occ-map-zoom > div {
+  overflow: hidden;
+}
+.occ-map-zoom > div button + button {
+  border-top: 1px solid #b1d8ff42;
+}
+.occ-map-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  padding: 10px 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+@media (max-width: 700px) {
+  .occ-map-key {
+    left: 10px;
+    bottom: 10px;
+    font-size: 11px;
+    gap: 10px;
+    padding: 7px 9px;
+  }
+  .occ-map-header {
+    top: 10px;
+    left: 14px;
+    right: 10px;
+  }
+  .occ-map-zoom {
+    bottom: 10px;
+    right: 10px;
+  }
+  .occ-airport-label {
+    font-size: 11px;
+  }
+  .occ-map-title {
+    font-size: 15px;
+  }
+  .occ-map-key span {
+    gap: 3px;
+  }
+}
+
+.occ-flight-map button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.occ-map-tools > button,
+.occ-map-zoom > button {
+  border: 1px solid #b1d8ff42;
+  background: #0a213bd9;
+}
+.occ-flight-map .occ-layer-panel button {
+  padding: 0 8px;
+}
+.occ-flight-map:not(.occ-expanded) {
+  container: occmap / inline-size;
+}
+@container occmap (max-width:430px) {
+  .occ-map-key {
+    left: 9px;
+    bottom: 10px;
+    font-size: 11px;
+    padding: 7px 8px;
+    gap: 10px;
+  }
+  .occ-map-header {
+    left: 12px;
+    top: 10px;
+    right: 10px;
+  }
+  .occ-map-title {
+    font-size: 14px;
+  }
+  .occ-map-zoom {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+.occ-not-yet {
+  border: 1px solid #ffc35b63;
+  background: #26190ab0;
+  color: #ffd58f;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-left: 5px;
+}
+@container occmap (max-width:500px) {
+  .occ-not-yet {
+    position: absolute;
+    left: 0;
+    top: 35px;
+    margin-left: 0;
+    max-width: 50%;
+    font-size: 11px;
+  }
+}
